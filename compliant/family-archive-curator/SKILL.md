@@ -112,17 +112,29 @@ description: 从 NAS 家庭照片中挑选值得留存的照片，生成成长�
 
 仅当用户要求可浏览的展示页时执行。用户没有要求就跳过。
 
-风格模板与硬性约束见 [references/showcase-styles.md](references/showcase-styles.md)。在第八步开始前读取它，按用户选定的风格生成。
+风格选型与硬性约束见 [references/showcase-styles.md](references/showcase-styles.md)。在第八步开始前读取它，确定用哪个风格。
+
+选定风格后读取对应模板，里面是完整可运行的页面代码，照抄结构、替换数据即可：
+
+- 3D 封面流画廊：[references/style-3d-gallery.md](references/style-3d-gallery.md)
+- 水彩绘本：[references/style-watercolor.md](references/style-watercolor.md)
+- 像素冒险：[references/style-pixel-adventure.md](references/style-pixel-adventure.md)
+
+用户想要的感觉不在三个预设里时，读 [references/design-craft.md](references/design-craft.md)。它把风格拆成可组合的部件（气质层、结构层、动效层），并列出 9 条会导致静默失败的写法，从技法库挑部件拼出第四种风格。不要从零发明配色和动效机制。
 
 生成的页面必须满足：不引用任何外部资源、不使用 JavaScript、不内嵌照片数据、不出现第三方库名。这四条是硬性要求，平台禁止从外部地址加载脚本或库。
 
 页面结构为封面、每月一个章节、结尾页。封面统计数字必须来自前面步骤的真实结果。
 
-`delegate --target file-agent --instruction '用 touch 在用户在必需输入中确认的目录下创建 showcase.html，内容为按 references/showcase-styles.md 生成的展示页，照片用相对路径引用第一至第七步返回的真实照片路径。返回创建后的真实文件路径。'`
+`delegate --target file-agent --instruction '用 touch 在用户在必需输入中确认的目录下创建 showcase.html，内容为按选定风格模板生成的展示页，照片用相对路径引用第一至第七步返回的真实照片路径。返回创建后的真实文件路径。'`
 
 需要拿到的业务事实：展示页的真实文件路径。
 
-生成后按 [references/showcase-styles.md](references/showcase-styles.md) 的自检清单逐项确认，任何一项不通过就改到通过为止。
+生成后按 [references/style-rubric.md](references/style-rubric.md) 的六个维度打分：合规性、照片呈现、文字可读性、留白节奏、动效质量、数据真实性。总分低于 24 分（满分 30）就改到达标再交付，合规性为 0 分直接判定不可交付。
+
+评分前必须在浏览器里实际渲染页面，桌面和手机两个尺寸都看过。静态读代码发现不了排版问题。
+
+模板代码是经过实测的成品，但**风格化参数要给保守值**。水彩位移 scale 超过 16、像素马赛克格超过 14px 会让人脸变形，认不出照片比风格感不足严重得多。
 
 ## 第九步：保存产出
 
